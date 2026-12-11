@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { authenticate } from '../middleware/authMiddleware.js';
+import { authorize } from '../middleware/roleMiddleware.js';
+import { listJobs, getJob, createJob, updateJob, deleteJob, myJobs } from '../controllers/jobController.js';
+const router = Router();
+router.use(authenticate);
+router.get('/', listJobs);
+router.get('/my/jobs', authorize('provider'), myJobs);
+router.get('/:id', getJob);
+router.post('/', authorize('provider'), createJob);
+router.put('/:id', authorize('provider'), updateJob);
+router.delete('/:id', authorize('provider'), deleteJob);
+export default router;

@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { authenticate } from '../middleware/authMiddleware.js';
+import { authorize } from '../middleware/roleMiddleware.js';
+import { apply, myApplications, receivedApplications, updateStatus, downloadResume } from '../controllers/applicationController.js';
+import { resumeUpload } from '../middleware/resumeUpload.js';
+const router = Router();
+router.use(authenticate);
+router.post('/', authorize('applicant'), resumeUpload, apply);
+router.get('/my', authorize('applicant'), myApplications);
+router.get('/received', authorize('provider'), receivedApplications);
+router.get('/:id/resume', downloadResume);
+router.put('/:id/status', authorize('provider'), updateStatus);
+export default router;
